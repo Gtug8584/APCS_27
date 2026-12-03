@@ -24,17 +24,42 @@ class starter {
         */
 
         //  Given the Colors class, use the following method calls to help this program.
-        Colors.print("Test 1");         // This prints out the value given without a new line   
-        Colors.println("Test 2");       // This prints out the value given then a new line
-        Colors.print("Test 3", "BRIGHT_Red");       // 2 String parameters: Value, Color of text
-        Colors.println("Test 4", "BRIGHT_Red");     // 2 String parameters: Value, Color of text WITH a new line after
-        Colors.print("Test 5", "BRIGHT_Red", "BG_Blue");         // 3 String parameters: Value, Color of text, Color of background
-        Colors.println("Test 6", "BRIGHT_Red", "BG_Blue");       // 3 String parameters: Value, Color of text, Color of background WITH a new line after
+        // Colors.print("Test 1");         // This prints out the value given without a new line   
+        // Colors.println("Test 2");       // This prints out the value given then a new line
+        // Colors.print("Test 3", "BRIGHT_Red");       // 2 String parameters: Value, Color of text
+        // Colors.println("Test 4", "BRIGHT_Red");     // 2 String parameters: Value, Color of text WITH a new line after
+        // Colors.print("Test 5", "BRIGHT_Red", "BG_Blue");         // 3 String parameters: Value, Color of text, Color of background
+        // Colors.println("Test 6", "BRIGHT_Red", "BG_Blue");       // 3 String parameters: Value, Color of text, Color of background WITH a new line after
         // Notice: for the colors, you must concatenate "BRIGHT_" or "BG_" to the input parameter to get the bright or background versions of the colors.
 
         // Feel free to comment out the test code above when you start your assignment
+        
+        if(diff==1){
+        boolean isalive=true;
+                Colors.println("red");
+            while(isalive==true){
+                System.out.println("Memorize that phrase");
+                System.out.print("Ready?");
+                String ready=sc.nextLine();
+                if(ready.equals("yes")){
+                    for(int i=0;i<15;i++){
+                    System.out.print("");
+                    System.out.println("Please enter on different lines");
+                    String clr=sc.nextLine();
+                    String col=getColor("Red");
+                    if(col.equals("red")){
+                        isalive=true;
+                    }
+                    else{
+                        SYstem.out.print("Thats worng, it was red");
+                    }
+                    }
+                }
 
-        if(diff == 1){
+            }
+
+
+
             /*
                 Difficulty level 1:
                     The user will receive a series of colors as words (ex. "Red", "Blue", "Green", etc.)
@@ -44,6 +69,7 @@ class starter {
                 2. Each round, a new set of words is generated. The game starts at 1 word and adds one more word each round.
                     - All words should be randomly chosen and stored to be checked later
                     - Print each word when generated for the user to start to memorize
+                    
                 3. Tell the user to memorize the phrase then start the count down of 5 seconds
                 4. After the delay, print a bunch of new lines to clear the screen
                 5. Prompt the user to type in each color one at a time
