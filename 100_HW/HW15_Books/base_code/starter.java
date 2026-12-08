@@ -32,6 +32,21 @@ class starter {
 			System.out.println();
 
 			// Your code goes here.
+			if(choice.equals("print")){
+			printsArray(arr);
+			}
+			if(choice.equals("printBack")){
+			printsArrayBack(arr);
+			}
+			if(choice.equals("printNum")){
+				System.out.println("How many do you want printed?");
+				int nums=sc.nextInt();
+			printsNumber(arr,nums);
+			}
+			if(choice.equals("common")){
+			System.out.println(mostCommon(arr));
+			}
+			
 
 			System.out.println("----------");
 		}
@@ -42,7 +57,9 @@ class starter {
 		The printsArray method prints the entire array given.
 	*/
 	public static void printsArray(String[] arr){
-
+		for(int i =0;i<arr.length;i++){
+			System.out.print(arr[i]+" ");
+		}
 	}
 
 
@@ -50,7 +67,9 @@ class starter {
 		The printsArrayBack method prints the entire array given in opposite order.
 	*/
 	public static void printsArrayBack(String[] arr){
-
+		for(int i=arr.length-1;i>0;i--){
+			System.out.print(arr[i]);
+		}
 	}
 
 
@@ -60,7 +79,14 @@ class starter {
 			This should immediately end the method.
 	*/
 	public static void printsNumber(String[] arr, int num){
-
+		int x=0;
+		while(x<num){
+			System.out.print(arr[x]+" ");
+			x++;
+		}
+		if(num>arr.length){
+			System.out.print("too large try again");
+		}
 	}
 
 
@@ -70,8 +96,13 @@ class starter {
 		The count is returned to the call.
 	*/
 	public static int checksArray(String[] arr, String check){
-
-		return 0;	// Dummy value, delete when needed.
+		int b=0;
+for(int i=0;i<arr.length;i++){
+	if(arr[i].equals(check)){
+		b++;
+	}
+}
+		return b;	// Dummy value, delete when needed.
 	}
 
 
@@ -82,8 +113,17 @@ class starter {
 		Do this one last!
 	*/
 	public static String mostCommon(String[] arr){
-
-		return "";	// Dummy value, delete when needed.
+		int c=0;
+		String g="";
+		for(int i=0;i<arr.length;i++){
+			
+			if(checksArray(arr,arr[i])>c){
+				c=checksArray(arr,arr[i]);
+				g=arr[i];
+				
+			}
+		}
+		return g;	// Dummy value, delete when needed.
 	}
 
 
