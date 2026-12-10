@@ -26,10 +26,53 @@ class starter {
             passwords[i] = line;
 			i++;
         }  
-
+        
 		/* ----------------------------------------------------------------------------------------- */
 		// Start here, use the array passwords
+    int b=0;
+    int c=0;
+    int d=0;
+    int e=0;
+for(int g=0;g<passwords.length;g++){
+    int a=check(passwords[g]);
+    
 
+
+    if(a==1){
+        b++;
+    }
+    if(a==2){
+        c++;
+    }
+    if(a==3){
+        d++;
+    }
+    if(a==0){
+    e++;
+    }
+
+
+}
+System.out.println(b+" with a just a symbol, "+c+" with 8 or more and no symbol and, "+d+" with both, and "+e+" with none.");
+
+
+    }
+    public static int check(String passwords){
+        boolean issymbol= false;
+        if(passwords.contains("!")||passwords.contains("@")||passwords.contains("#")||passwords.contains("$")||passwords.contains("%")||passwords.contains("^")||passwords.contains("&")||passwords.contains("*")){
+            issymbol=true;
+        }
+        if((passwords.length()>=8)&&(issymbol==true)){
+            return 3;
+        }
+        else if(issymbol==true){
+            return 1;
+        }
+        else if(passwords.length()>=8){
+            return 2;
+        }
+        return 0;
+    }
 		
-	}
+	
 }
